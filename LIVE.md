@@ -1,4 +1,6 @@
 # Live account checklist
+ 
+For the installed CLI, replace `python -m pilot` with `instapilot` in these instructions. Store brand.json and assets under ~/.instapilot or INSTAPILOT_HOME. Source installations use the checkout by default.
 
 ## One-time operator setup
 

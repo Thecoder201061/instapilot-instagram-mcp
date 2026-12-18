@@ -20,3 +20,14 @@ jobs:
           cd /tmp
           uv tool install https://github.com/Thecoder201061/instapilot-instagram-mcp/releases/download/v1.1.0/instapilot_instagram_mcp-1.1.0-py3-none-any.whl
           "$(uv tool dir --bin)/instapilot" status
+      - name: Check live Pages files
+        run: |
+          base=https://thecoder201061.github.io/instapilot-instagram-mcp
+          for file in index.html demo.gif dashboard.png reel.mp4 poster.jpg; do
+            curl -fsSL --retry 3 "$base/$file" -o "/tmp/$file"
+            test -s "/tmp/$file"
+          done
+          grep -q 'InstaPilot' /tmp/index.html
+          cmp /tmp/demo.gif docs/demo.gif
+          cmp /tmp/dashboard.png docs/dashboard.png
+          cmp /tmp/reel.mp4 docs/reel.mp4
