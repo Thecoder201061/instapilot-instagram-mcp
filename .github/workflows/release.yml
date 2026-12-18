@@ -1,0 +1,59 @@
+name: Release and register
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['server.json', '.github/workflows/release.yml']
+permissions:
+  contents: read
+jobs:
+  release:
+    if: github.repository == 'Thecoder201061/instapilot-instagram-mcp' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python scripts/bundle.py --check
+      - run: |
+          python -m pip wheel --no-deps . -w dist
+          python -m pip install dist/*.whl
+          cd /tmp
+          instapilot status
+          python -c "from pilot.server import agent_guide; assert 'reel-editor' in agent_guide()"
+      - name: Publish immutable release files
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          tag="v$(jq -r .version server.json)"
+          if ! gh release view "$tag" >/dev/null 2>&1; then
+            gh release create "$tag" --target "$GITHUB_SHA" --title "InstaPilot $tag" --notes "Local Instagram MCP server with 24 tools, four agent workflows and a demo calendar. See the README for setup and live requirements." instapilot.mcpb server.json dist/*.whl
+          fi
+          curl --fail --retry 4 --retry-all-errors -sSL "$(jq -r '.packages[0].identifier' server.json)" -o /tmp/check.mcpb
+          cmp instapilot.mcpb /tmp/check.mcpb
+  registry:
+    needs: release
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      id-token: write
+    env:
+      MCP_PUBLISHER_VERSION: v1.8.1
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: sigstore/cosign-installer@6f9f17788090df1f26f669e9d70d6ae9567deba6
+      - name: Verify official publisher and submit
+        run: |
+          set -euo pipefail
+          url="https://github.com/modelcontextprotocol/registry/releases/download/$MCP_PUBLISHER_VERSION/mcp-publisher_linux_amd64.tar.gz"
+          curl -fsSL "$url" -o publisher.tgz
+          curl -fsSL "$url.sigstore.json" -o sigstore.json
+          cosign verify-blob --bundle sigstore.json --certificate-identity "https://github.com/modelcontextprotocol/registry/.github/workflows/release.yml@refs/tags/$MCP_PUBLISHER_VERSION" --certificate-oidc-issuer "https://token.actions.githubusercontent.com" publisher.tgz
+          tar xzf publisher.tgz mcp-publisher
+          ./mcp-publisher login github-oidc
+          ./mcp-publisher publish

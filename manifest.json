@@ -1,0 +1,19 @@
+{
+  "manifest_version": "0.4",
+  "name": "instapilot-instagram-mcp",
+  "display_name": "InstaPilot",
+  "version": "1.1.0",
+  "description": "Edit Instagram Reels, schedule posts and review inbox activity with a local MCP server.",
+  "author": {"name":"Thecoder201061","url":"https://github.com/Thecoder201061"},
+  "homepage": "https://thecoder201061.github.io/instapilot-instagram-mcp/",
+  "repository": {"type":"git","url":"https://github.com/Thecoder201061/instapilot-instagram-mcp"},
+  "server": {
+    "type": "uv",
+    "entry_point": "run_mcp.py",
+    "mcp_config": {
+      "command":"uv",
+      "args":["--directory","${__dirname}","run","--no-install-project","python","run_mcp.py"],
+      "env":{"PILOT_MODE":"demo","INSTAPILOT_BUNDLE":"1"}
+    }
+  }
+}
