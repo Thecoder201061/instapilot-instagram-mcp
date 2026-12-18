@@ -1,0 +1,6 @@
+mcp==1.29.0
+httpx[socks]==0.28.1
+Pillow>=11.3,<14
+numpy>=2.2,<3
+tzdata>=2025.1
+cryptography>=44,<51

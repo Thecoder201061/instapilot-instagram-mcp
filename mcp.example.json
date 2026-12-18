@@ -1,0 +1,9 @@
+{
+  "mcpServers": {
+    "instapilot": {
+      "command": "/absolute/path/InstaPilot/.venv/bin/python",
+      "args": ["/absolute/path/InstaPilot/run_mcp.py"],
+      "env": {"PILOT_MODE":"demo"}
+    }
+  }
+}

@@ -1,0 +1,11 @@
+.env*
+assets/*
+data/
+brand.json
+*.pyc
+__pycache__/
+.venv/
+*.html
+!assets/study0.mp4
+!assets/study1.mp4
+!.env.example

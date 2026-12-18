@@ -1,0 +1,9 @@
+{
+  "clips": ["study0.mp4", "study1.mp4"],
+  "seconds_each": 3,
+  "hook": "Which colour feels like dusk?",
+  "caption": "Two colour studies, one question. Would you wear dusk or tide?",
+  "grade": "vivid",
+  "mute_camera": true,
+  "when": "next_slot"
+}

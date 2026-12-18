@@ -1,0 +1,9 @@
+*
+!pilot/
+!pilot/*.py
+!brand.example.json
+!brief.example.json
+!requirements*.txt
+!run_mcp.py
+pilot/__pycache__/
+!skills/**

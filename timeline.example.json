@@ -1,0 +1,13 @@
+{
+  "clips": [
+    {"name": "study0.mp4", "start": 0, "seconds": 3},
+    {"name": "study1.mp4", "start": 0, "seconds": 3}
+  ],
+  "captions": [
+    {"start": 0.2, "end": 2.9, "text": "01   /   DUSK"},
+    {"start": 3.1, "end": 5.8, "text": "02   /   TIDE"}
+  ],
+  "grade": "clean",
+  "source_volume": 0,
+  "fade": true
+}
