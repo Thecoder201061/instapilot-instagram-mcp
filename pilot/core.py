@@ -11,7 +11,7 @@ from typing import Literal
 from pydantic import BaseModel, Field, ConfigDict
 from . import media, meta
 
-HOME = Path(__file__).resolve().parent.parent
+from .paths import HOME, RESOURCES
 
 
 class Post(BaseModel):
@@ -44,7 +44,7 @@ class Manager:
     def __init__(self,home=HOME):
         self.home = Path(home).resolve()
         self.assets = self.home/'assets'
-        self.assets.mkdir(exist_ok=True)
+        self.assets.mkdir(parents=True,exist_ok=True)
         self.live = os.getenv('PILOT_MODE','demo')=='live'
         self.api = meta.Instagram() if self.live else None
         self.account = self.api.uid if self.live else 'demo'
@@ -66,7 +66,7 @@ class Manager:
         """)
         self.q = self.db.execute
         self.brand = json.loads((self.home/'brand.json' if (self.home/'brand.json').exists()
-                                 else HOME/'brand.example.json').read_text(encoding='utf8'))
+                                 else RESOURCES/'brand.example.json').read_text(encoding='utf8'))
         self.zone = ZoneInfo(self.brand['timezone'])
 
     def rows(self,sql,*args):

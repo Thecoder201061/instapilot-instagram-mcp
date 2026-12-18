@@ -34,8 +34,14 @@ def motion(path,scene):
 def demo(m):
     if m.live:
         raise ValueError('Run demo in demo mode only')
+    import shutil
+    from .paths import RESOURCES
     for i in range(2):
-        motion(m.assets/f'study{i}.mp4',i)
+        name = f'study{i}.mp4'
+        src = RESOURCES/'assets'/name
+        if not (m.assets/name).exists() and src.is_file():
+            shutil.copyfile(src,m.assets/name)
+        motion(m.assets/name,i)
     edit = media.Edit(clips=[media.Clip(name=f'study{i}.mp4',seconds=3) for i in range(2)],
                       captions=[media.Cue(start=.2,end=2.9,text='01   /   DUSK'),
                                 media.Cue(start=3.1,end=5.8,text='02   /   TIDE')])

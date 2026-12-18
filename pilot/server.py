@@ -213,8 +213,8 @@ def inbox_assistant() -> str:
 
 
 
-from pathlib import Path as GuidePath
-GUIDES = GuidePath(__file__).resolve().parents[1]/'skills'
+from .paths import RESOURCES
+GUIDES = RESOURCES/'skills'
 GUIDE_NAMES = ['reel-editor', 'campaign-planner', 'community-review', 'incident-review']
 
 

@@ -1,0 +1,2 @@
+include brand.example.json assets/study0.mp4 assets/study1.mp4
+recursive-include skills SKILL.md

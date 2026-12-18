@@ -13,7 +13,7 @@ from urllib.parse import parse_qs, urlencode, urlsplit
 import httpx
 from cryptography.fernet import Fernet
 
-HOME = Path(__file__).resolve().parent.parent
+from .paths import HOME, RESOURCES
 CALLBACK = '/instagram/callback'
 
 

@@ -9,3 +9,8 @@ __pycache__/
 !assets/study0.mp4
 !assets/study1.mp4
 !.env.example
+!docs/index.html
+build/
+dist/
+*.egg-info/
+*.mcpb

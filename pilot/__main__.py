@@ -60,6 +60,10 @@ def worker(m):
 
 
 def main():
+    import sys
+    if len(sys.argv)==1 or sys.argv[1]=='serve':
+        from .server import app
+        return app.run(transport='stdio')
     parser = argparse.ArgumentParser(description='InstaPilot local operator console')
     commands = parser.add_subparsers(dest='command',required=True)
     for name in ['connect','disconnect','demo','doctor','status','studio','worker','tick','pause','resume','dashboard','queue','sync','analytics','log']:
