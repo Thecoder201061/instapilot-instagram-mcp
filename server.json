@@ -1,6 +1,6 @@
 {
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
-  "name": "io.github.thecoder201061/instapilot-instagram-mcp",
+  "name": "io.github.Thecoder201061/instapilot-instagram-mcp",
   "title": "InstaPilot",
   "description": "Edit Instagram Reels, schedule posts and review inbox activity with a local MCP server.",
   "repository": {

@@ -34,6 +34,7 @@ jobs:
           fi
           curl --fail --retry 4 --retry-all-errors -sSL "$(jq -r '.packages[0].identifier' server.json)" -o /tmp/check.mcpb
           cmp instapilot.mcpb /tmp/check.mcpb
+          gh release upload "$tag" server.json --clobber
   registry:
     needs: release
     runs-on: ubuntu-latest

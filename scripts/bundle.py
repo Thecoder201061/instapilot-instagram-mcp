@@ -19,7 +19,7 @@ digest=hashlib.sha256(out.read_bytes()).hexdigest()
 url=meta['repository']['url']
 server={
     '$schema':'https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json',
-    'name':'io.github.thecoder201061/'+name,
+    'name':'io.github.Thecoder201061/'+name,
     'title':'InstaPilot',
     'description':meta['description'],
     'repository':{'url':url,'source':'github'},

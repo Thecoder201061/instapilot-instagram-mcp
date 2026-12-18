@@ -1,0 +1,22 @@
+name: Public install and website checks
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['docs/index.html','scripts/verify-site.py','.github/workflows/smoke.yml']
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install uv playwright
+      - run: python scripts/verify-site.py
+      - run: |
+          cd /tmp
+          uv tool install https://github.com/Thecoder201061/instapilot-instagram-mcp/releases/download/v1.1.0/instapilot_instagram_mcp-1.1.0-py3-none-any.whl
+          "$(uv tool dir --bin)/instapilot" status
